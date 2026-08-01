@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPACE-D | Book Your Space Trip</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@300;400;500;700&family=Sedgwick+Ave+Display&family=Mooli&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="space-bg" aria-hidden="true">
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
+        <canvas id="starfield"></canvas>
+        <div class="space-vignette"></div>
+    </div>
+
+    <div class="page-nav">
+        <a href="index.html" class="brand">
+            <span class="brand-mark"></span>
+            <span class="brand-name">S&nbspP&nbspA&nbspC&nbspE&nbsp-D</span>
+        </a>
+        <a href="index.html" class="back-link">&larr; HOME</a>
+    </div>
+
+    <main class="page-shell">
+        <h1 class="page-title">Book Your Space Trip</h1>
+        <p class="page-sub">Reserve your seat among the stars. Our crew will confirm your mission within 24 hours.</p>
+
+        <form class="booking-form" action="submit_booking.php" method="post">
+            <label for="full_name">Full Name:</label>
+            <input type="text" id="full_name" name="full_name" required>
+
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="phone">Phone:</label>
+            <input type="tel" id="phone" name="phone" required>
+
+            <label for="departure_date">Departure Date:</label>
+            <input type="date" id="departure_date" name="departure_date" required>
+
+            <label for="destination">Destination:</label>
+            <select id="destination" name="destination" required>
+                <option value="moon">Moon</option>
+                <option value="saturn">Saturn</option>
+                <option value="europa">Europa</option>
+                <option value="neptune">Neptune</option>
+                <option value="titan">Titan</option>
+            </select>
+
+            <label for="passengers">Number of Passengers:</label>
+            <input type="number" id="passengers" name="passengers" min="1" max="10">
+
+            <label>Activities:</label>
+            <div class="activity-list">
+                <div class="activity">
+                    <input type="checkbox" id="activity1" name="activities[]" value="spacewalk">
+                    <label for="activity1">Spacewalk (₹50,000)</label>
+                </div>
+                <div class="activity">
+                    <input type="checkbox" id="activity2" name="activities[]" value="stargazing">
+                    <label for="activity2">Stargazing Tour (₹10,000)</label>
+                </div>
+                <div class="activity">
+                    <input type="checkbox" id="activity3" name="activities[]" value="asteroid_mining">
+                    <label for="activity3">Asteroid Mining Experience (₹100,000)</label>
+                </div>
+            </div>
+
+            <label for="additional_info">Additional Information:</label>
+            <textarea id="additional_info" name="additional_info" rows="4"></textarea>
+
+            <input class="btn btn-primary form-submit" type="submit" value="SUBMIT">
+        </form>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

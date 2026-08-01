@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SPACE-D — The safest way to explore the galaxy. Book luxury missions to the Moon, Mars, Saturn, Neptune and beyond.">
+    <title>SPACE-D | Explore The Galaxy</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="sections.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Roboto+Condensed:wght@300;400;500;700&family=Sedgwick+Ave+Display&family=Mooli&display=swap" rel="stylesheet">
+    <noscript>
+        <style>
+            .reveal { opacity: 1 !important; transform: none !important; }
+        </style>
+    </noscript>
+</head>
+<body>
+
+    <!-- ======= ANIMATED SPACE BACKGROUND ======= -->
+    <div class="space-bg" aria-hidden="true">
+        <div class="nebula nebula-1"></div>
+        <div class="nebula nebula-2"></div>
+        <div class="nebula nebula-3"></div>
+        <canvas id="starfield"></canvas>
+        <div class="space-vignette"></div>
+    </div>
+
+    <!-- ======= NAVIGATION ======= -->
+    <header class="navbar" id="navbar">
+        <div class="nav-inner">
+            <a href="#home" class="brand" aria-label="SPACE-D home">
+                <span class="brand-mark"></span>
+                <span class="brand-name">S&nbspP&nbspA&nbspC&nbspE&nbsp-D</span>
+            </a>
+
+            <nav class="nav-links" id="navLinks" aria-label="Primary">
+                <a href="#destinations" class="nav-link" data-section="destinations">DESTINATION</a>
+                <a href="#technology" class="nav-link" data-section="technology">TECHNOLOGY</a>
+                <a href="#booking" class="nav-link nav-cta" data-section="booking">BOOKINGS</a>
+            </nav>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ======= HERO ======= -->
+    <section class="hero container" id="home">
+        <div class="hero-content">
+            <h5 class="hero-kicker">
+                <span class="kicker-line"></span>
+                THE SAFEST WAY TO EXPLORE THE GALAXY
+            </h5>
+            <h1 class="hero-title">
+                DARE TO LEAVE<br>
+                <span class="accent">EARTH</span>
+            </h1>
+            <p class="hero-sub">
+                Step aboard the most advanced vessels ever built. Cruise to the Moon, Mars
+                and beyond — with zero-G suites, gourmet astro-dining and views that rewrite
+                everything you know about home.
+            </p>
+            <div class="hero-cta">
+                <a href="form.html" class="btn btn-primary">Book a Mission</a>
+                <a href="#destinations" class="btn btn-ghost">Explore Destinations</a>
+            </div>
+        </div>
+
+        <!-- Booking bar -->
+        <div class="booking-bar" id="bookingBar">
+            <div class="book-field">
+                <label for="launch-pad">LAUNCH PAD</label>
+                <select name="launch-pad" id="launch-pad">
+                    <option value="Nebula Nexus Launch Center">Nebula Nexus Launch Center</option>
+                    <option value="Aurora Astralport">Aurora Astralport</option>
+                    <option value="Orion Launch Base">Orion Launch Base</option>
+                    <option value="Astro Launch Zone">Astro Launch Zone</option>
+                    <option value="Galactic Gateway Launch Pad">Galactic Gateway Launch Pad</option>
+                    <option value="Hyperion Launch Haven">Hyperion Launch Haven</option>
+                </select>
+            </div>
+            <div class="book-field">
+                <label for="destination">DESTINATION</label>
+                <select name="planet" id="destination">
+                    <option value="MOON">MOON</option>
+                    <option value="EUROPA">EUROPA</option>
+                    <option value="MARS">MARS</option>
+                    <option value="NEPTUNE">NEPTUNE</option>
+                    <option value="TITAN">TITAN</option>
+                    <option value="SATURN">SATURN</option>
+                </select>
+            </div>
+            <div class="book-field">
+                <label for="passengers">PASSENGERS</label>
+                <select name="cars" id="passengers">
+                    <option value="ONE">ONE</option>
+                    <option value="TWO">TWO</option>
+                    <option value="THREE">THREE</option>
+                    <option value="FOUR">FOUR</option>
+                </select>
+            </div>
+            <div class="book-field book-date">
+                <label for="departure">DEPARTURE</label>
+                <input type="date" id="departure" name="departure">
+            </div>
+            <a href="form.html" class="btn btn-primary search-btn">SEARCH</a>
+        </div>
+
+        <a href="#destinations" class="scroll-hint" aria-label="Scroll to destinations">
+            <span class="mouse">
+                <span class="wheel"></span>
+            </span>
+            <span class="scroll-text">SCROLL</span>
+        </a>
+    </section>
+
+    <!-- ======= FEATURED ADVENTURES + ASTRONAUT / BIO SUIT ======= -->
+    <section class="section abc" id="destinations">
+        <h4 class="section-label">FEATURED</h4>
+        <h2 class="section-title">ADVENTURES</h2>
+
+        <div class="container2">
+            <article class="flex-item planet-card reveal" data-planet="moon" tabindex="0" role="button" aria-label="Moon Dune Buggy Tours — view mission details">
+                <div class="card-media">
+                    <img src="buggy.jpg" alt="Moon dune buggy tour" width="640" height="1138" loading="lazy" decoding="async">
+                </div>
+                <img src="moon.PNG" alt="" class="card-planet" loading="lazy" decoding="async">
+                <div class="card-body">
+                    <h5>M O O N</h5>
+                    <h1>DUNE BUGGY<br>TOURS</h1>
+                    <span class="card-cta">VIEW MISSION</span>
+                </div>
+            </article>
+
+            <article class="flex-item planet-card reveal" data-planet="mars" tabindex="0" role="button" aria-label="Mars Canyon Adventures — view mission details">
+                <div class="card-media">
+                    <img src="martian.jpeg" alt="Mars canyon adventure" width="1410" height="1268" loading="lazy" decoding="async">
+                </div>
+                <img src="mars.PNG" alt="" class="card-planet" loading="lazy" decoding="async">
+                <div class="card-body">
+                    <h5>M A R S</h5>
+                    <h1>CANYON<br>ADVENTURES</h1>
+                    <span class="card-cta">VIEW MISSION</span>
+                </div>
+            </article>
+
+            <article class="flex-item planet-card reveal" data-planet="neptune" tabindex="0" role="button" aria-label="Neptune Ocean Aerial Tours — view mission details">
+                <div class="card-media">
+                    <img src="ocean.JPG" alt="Neptune ocean aerial tour" width="736" height="1308" loading="lazy" decoding="async">
+                </div>
+                <img src="neptune.PNG" alt="" class="card-planet" loading="lazy" decoding="async">
+                <div class="card-body">
+                    <h5>N E P T U N E</h5>
+                    <h1>OCEAN AERIAL<br>TOURS</h1>
+                    <span class="card-cta">VIEW MISSION</span>
+                </div>
+            </article>
+        </div>
+
+        <!-- Astronaut / Bio Suit -->
+        <div class="bio-suit" id="technology">
+            <div class="astronaut-wrap" id="astronautWrap">
+                <div class="astronaut-halo"></div>
+                <img src="Subject.png" alt="Astronaut in the BIO SUIT 2.0" class="astronaut" id="astronaut" width="1075" height="864" loading="lazy" decoding="async">
+            </div>
+            <div class="bio-content">
+                <h3 class="bio-label">ENHANCED LUXURY</h3>
+                <h1 class="bio-title">BIO SUIT 2.0</h1>
+                <hr class="rule">
+                <h4 class="bio-desc">
+                    The new approach incorporates coils formed out of tightly packed, small-diameter
+                    springs made of a shape-memory alloy (SMA) into the suit fabric.
+                </h4>
+                <div class="grid-container2">
+                    <div class="grid-item2 stat-tile">
+                        <strong>50%</strong><br><span>LIGHTER</span>
+                    </div>
+                    <div class="grid-item2 stat-tile">
+                        <strong>HUD</strong><br><span>CONTROLS</span>
+                    </div>
+                    <div class="grid-item2 stat-tile">
+                        <strong>8HRS</strong><br><span>OXYGEN</span>
+                    </div>
+                    <div class="grid-item2 empty"></div>
+                    <div class="grid-item2 learn"><a href="learnmore.html">LEARN MORE</a></div>
+                    <div class="grid-item2 learn"><a href="learnmore.html">&gt;</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= STATISTICS ======= -->
+    <section class="section stats-band" id="stats">
+        <div class="stats-grid">
+            <div class="stat-block reveal">
+                <span class="stat-number"><span class="counter" data-target="12000">0</span>+</span>
+                <span class="stat-name">TRAVELERS</span>
+            </div>
+            <div class="stat-block reveal">
+                <span class="stat-number"><span class="counter" data-target="98">0</span>%</span>
+                <span class="stat-name">SUCCESSFUL MISSIONS</span>
+            </div>
+            <div class="stat-block reveal">
+                <span class="stat-number"><span class="counter" data-target="15">0</span></span>
+                <span class="stat-name">DESTINATIONS</span>
+            </div>
+            <div class="stat-block reveal">
+                <span class="stat-number"><span class="counter" data-target="40">0</span>+</span>
+                <span class="stat-name">SPACECRAFT</span>
+            </div>
+            <div class="stat-block reveal">
+                <span class="stat-number"><span class="counter" data-target="4.9" data-decimals="1">0</span>/5</span>
+                <span class="stat-name">CUSTOMER RATING</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= MISSION PACKAGES ======= -->
+    <section class="section" id="missions">
+        <h4 class="section-label">EXPLORE</h4>
+        <h2 class="section-title">MISSION PACKAGES</h2>
+
+        <div class="mission-grid">
+            <article class="mission-card reveal" data-mission="moon-dune-buggy" data-destination="moon">
+                <div class="mission-media">
+                    <img src="buggy.jpg" alt="Lunar rover crossing the Moon" loading="lazy" decoding="async">
+                    <span class="mission-difficulty easy">EASY</span>
+                </div>
+                <div class="mission-body">
+                    <h3>Moon Dune Buggy Expedition</h3>
+                    <p class="mission-meta">MOON · 3 DAYS</p>
+                    <p class="mission-desc">Race across the ancient lunar plains in a next-gen rover, with Earth hanging watch above.</p>
+                    <div class="mission-foot">
+                        <span class="mission-price">FROM $250K<span> per seat</span></span>
+                        <span class="seats-left warn">3 seats left</span>
+                    </div>
+                    <button class="btn btn-primary btn-block book-mission" data-mission="moon-dune-buggy" data-destination="moon">Book Mission</button>
+                </div>
+            </article>
+
+            <article class="mission-card reveal popular" data-mission="mars-canyon-explorer" data-destination="mars">
+                <div class="mission-media">
+                    <img src="martian.jpeg" alt="Martian canyon landscape" loading="lazy" decoding="async">
+                    <span class="mission-badge">POPULAR</span>
+                    <span class="mission-difficulty moderate">MODERATE</span>
+                </div>
+                <div class="mission-body">
+                    <h3>Mars Canyon Explorer</h3>
+                    <p class="mission-meta">MARS · 9 MONTHS</p>
+                    <p class="mission-desc">Descend into Valles Marineris and trek the rust-red heart of the red planet.</p>
+                    <div class="mission-foot">
+                        <span class="mission-price">FROM $1.2M<span> per seat</span></span>
+                        <span class="seats-left">5 seats left</span>
+                    </div>
+                    <button class="btn btn-primary btn-block book-mission" data-mission="mars-canyon-explorer" data-destination="mars">Book Mission</button>
+                </div>
+            </article>
+
+            <article class="mission-card reveal" data-mission="europa-ice-cave" data-destination="europa">
+                <div class="mission-media">
+                    <img src="ocean in dark n 1.png" alt="Europa ice cave ocean" loading="lazy" decoding="async">
+                    <span class="mission-difficulty extreme">EXTREME</span>
+                </div>
+                <div class="mission-body">
+                    <h3>Europa Ice Cave Expedition</h3>
+                    <p class="mission-meta">EUROPA · 5 YEARS</p>
+                    <p class="mission-desc">Glide through sub-surface ice tunnels above an ocean that may harbour alien life.</p>
+                    <div class="mission-foot">
+                        <span class="mission-price">FROM $3.5M<span> per seat</span></span>
+                        <span class="seats-left warn">2 seats left</span>
+                    </div>
+                    <button class="btn btn-primary btn-block book-mission" data-mission="europa-ice-cave" data-destination="europa">Book Mission</button>
+                </div>
+            </article>
+
+            <article class="mission-card reveal" data-mission="neptune-ocean-flight" data-destination="neptune">
+                <div class="mission-media">
+                    <img src="ocean.JPG" alt="Neptune ocean stormscape" loading="lazy" decoding="async">
+                    <span class="mission-difficulty extreme">EXTREME</span>
+                </div>
+                <div class="mission-body">
+                    <h3>Neptune Ocean Flight</h3>
+                    <p class="mission-meta">NEPTUNE · 12 YEARS</p>
+                    <p class="mission-desc">Soar over methane-blue storms on the windiest world in the solar system.</p>
+                    <div class="mission-foot">
+                        <span class="mission-price">FROM $6M<span> per seat</span></span>
+                        <span class="seats-left warn">1 seat left</span>
+                    </div>
+                    <button class="btn btn-primary btn-block book-mission" data-mission="neptune-ocean-flight" data-destination="neptune">Book Mission</button>
+                </div>
+            </article>
+
+            <article class="mission-card reveal" data-mission="saturn-ring-cruise" data-destination="saturn">
+                <div class="mission-media">
+                    <img src="saturn.PNG" alt="Saturn and its rings" loading="lazy" decoding="async">
+                    <span class="mission-difficulty hard">CHALLENGING</span>
+                </div>
+                <div class="mission-body">
+                    <h3>Saturn Ring Cruise</h3>
+                    <p class="mission-meta">SATURN · 7 YEARS</p>
+                    <p class="mission-desc">Drift among the rings and watch a hundred moons glide past your window.</p>
+                    <div class="mission-foot">
+                        <span class="mission-price">FROM $4.2M<span> per seat</span></span>
+                        <span class="seats-left">4 seats left</span>
+                    </div>
+                    <button class="btn btn-primary btn-block book-mission" data-mission="saturn-ring-cruise" data-destination="saturn">Book Mission</button>
+                </div>
+            </article>
+
+            <article class="mission-card reveal" data-mission="iss-zero-g" data-destination="leo">
+                <div class="mission-media">
+                    <img src="polar-lights-5858656.jpg" alt="Aurora seen from orbit" loading="lazy" decoding="async">
+                    <span class="mission-difficulty easy">EASY</span>
+                </div>
+                <div class="mission-body">
+                    <h3>ISS Zero Gravity Experience</h3>
+                    <p class="mission-meta">LOW EARTH ORBIT · 2 WEEKS</p>
+                    <p class="mission-desc">Two weeks aboard the station — sleeping in zero-G with Earth as your window.</p>
+                    <div class="mission-foot">
+                        <span class="mission-price">FROM $45K<span> per seat</span></span>
+                        <span class="seats-left">6 seats left</span>
+                    </div>
+                    <button class="btn btn-primary btn-block book-mission" data-mission="iss-zero-g" data-destination="leo">Book Mission</button>
+                </div>
+            </article>
+
+            <article class="mission-card reveal" data-mission="lunar-camping" data-destination="moon">
+                <div class="mission-media">
+                    <img src="_space rover ex 1.png" alt="Lunar camping rover" loading="lazy" decoding="async">
+                    <span class="mission-difficulty easy">EASY</span>
+                </div>
+                <div class="mission-body">
+                    <h3>Lunar Camping Weekend</h3>
+                    <p class="mission-meta">MOON · 5 DAYS</p>
+                    <p class="mission-desc">A weekend under the stars — minus the atmosphere. S'mores are included.</p>
+                    <div class="mission-foot">
+                        <span class="mission-price">FROM $320K<span> per seat</span></span>
+                        <span class="seats-left">8 seats left</span>
+                    </div>
+                    <button class="btn btn-primary btn-block book-mission" data-mission="lunar-camping" data-destination="moon">Book Mission</button>
+                </div>
+            </article>
+
+            <article class="mission-card reveal" data-mission="asteroid-mining" data-destination="asteroid">
+                <div class="mission-media">
+                    <img src="3_4 space explo 0.png" alt="Asteroid mining expedition" loading="lazy" decoding="async">
+                    <span class="mission-difficulty hard">CHALLENGING</span>
+                </div>
+                <div class="mission-body">
+                    <h3>Asteroid Mining Expedition</h3>
+                    <p class="mission-meta">ASTEROID BELT · 2 YEARS</p>
+                    <p class="mission-desc">Join the prospectors and harvest rare metals from a passing asteroid.</p>
+                    <div class="mission-foot">
+                        <span class="mission-price">FROM $2.8M<span> per seat</span></span>
+                        <span class="seats-left warn">3 seats left</span>
+                    </div>
+                    <button class="btn btn-primary btn-block book-mission" data-mission="asteroid-mining" data-destination="asteroid">Book Mission</button>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ======= MISSION COMPARISON ======= -->
+    <section class="section" id="comparison">
+        <h4 class="section-label">DECIDE</h4>
+        <h2 class="section-title">COMPARE MISSIONS</h2>
+
+        <div class="table-wrap reveal">
+            <table class="compare-table">
+                <caption class="sr-only">Space-D mission comparison table</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">MISSION</th>
+                        <th scope="col">DESTINATION</th>
+                        <th scope="col">DURATION</th>
+                        <th scope="col">PRICE</th>
+                        <th scope="col">DIFFICULTY</th>
+                        <th scope="col">GRAVITY</th>
+                        <th scope="col">BEST FOR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Moon Dune Buggy Expedition</td><td>Moon</td><td>3 days</td><td>$250K</td><td><span class="diff easy">Easy</span></td><td>1.62 m/s²</td><td>First-time explorers</td>
+                    </tr>
+                    <tr>
+                        <td>Mars Canyon Explorer</td><td>Mars</td><td>9 months</td><td>$1.2M</td><td><span class="diff moderate">Moderate</span></td><td>3.71 m/s²</td><td>Adventurers</td>
+                    </tr>
+                    <tr>
+                        <td>Europa Ice Cave Expedition</td><td>Europa</td><td>5 years</td><td>$3.5M</td><td><span class="diff extreme">Extreme</span></td><td>1.31 m/s²</td><td>Scientists</td>
+                    </tr>
+                    <tr>
+                        <td>Neptune Ocean Flight</td><td>Neptune</td><td>12 years</td><td>$6M</td><td><span class="diff extreme">Extreme</span></td><td>11.15 m/s²</td><td>Deep-space dreamers</td>
+                    </tr>
+                    <tr>
+                        <td>Saturn Ring Cruise</td><td>Saturn</td><td>7 years</td><td>$4.2M</td><td><span class="diff hard">Challenging</span></td><td>10.44 m/s²</td><td>Romantics</td>
+                    </tr>
+                    <tr>
+                        <td>ISS Zero Gravity Experience</td><td>Low Earth Orbit</td><td>2 weeks</td><td>$45K</td><td><span class="diff easy">Easy</span></td><td>Microgravity</td><td>Families &amp; first-timers</td>
+                    </tr>
+                    <tr>
+                        <td>Lunar Camping Weekend</td><td>Moon</td><td>5 days</td><td>$320K</td><td><span class="diff easy">Easy</span></td><td>1.62 m/s²</td><td>Weekend escapists</td>
+                    </tr>
+                    <tr>
+                        <td>Asteroid Mining Expedition</td><td>Asteroid Belt</td><td>2 years</td><td>$2.8M</td><td><span class="diff hard">Challenging</span></td><td>Microgravity</td><td>Prospectors</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ======= DESTINATION GUIDE ======= -->
+    <section class="section" id="guide">
+        <h4 class="section-label">EXPERT GUIDE</h4>
+        <h2 class="section-title">DESTINATION GUIDE</h2>
+
+        <div class="guide-wrap">
+            <div class="guide-tabs" role="tablist" aria-label="Destination guide">
+                <button class="guide-tab active" id="guideTab1" role="tab" aria-selected="true" data-planet="moon">MOON</button>
+                <button class="guide-tab" id="guideTab2" role="tab" aria-selected="false" data-planet="mars">MARS</button>
+                <button class="guide-tab" id="guideTab3" role="tab" aria-selected="false" data-planet="europa">EUROPA</button>
+                <button class="guide-tab" id="guideTab4" role="tab" aria-selected="false" data-planet="titan">TITAN</button>
+                <button class="guide-tab" id="guideTab5" role="tab" aria-selected="false" data-planet="saturn">SATURN</button>
+                <button class="guide-tab" id="guideTab6" role="tab" aria-selected="false" data-planet="neptune">NEPTUNE</button>
+            </div>
+
+            <div class="guide-panel reveal" id="guidePanel">
+                <div class="guide-visual">
+                    <div class="orbit-ring"></div>
+                    <div class="guide-planet-rotate">
+                        <img src="moon.PNG" alt="Moon" class="guide-planet-img" id="guideImg">
+                    </div>
+                </div>
+                <div class="guide-info">
+                    <h3 class="guide-name" id="guideName">THE MOON</h3>
+                    <p class="guide-tagline" id="guideTagline"></p>
+                    <dl class="guide-facts" id="guideFacts"></dl>
+                    <div class="guide-extra">
+                        <div class="guide-activities" id="guideActivities"></div>
+                        <span class="guide-difficulty" id="guideDifficulty"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= PRICING PLANS ======= -->
+    <section class="section" id="pricing">
+        <h4 class="section-label">MEMBERSHIP</h4>
+        <h2 class="section-title">PRICING PLANS</h2>
+
+        <div class="plans">
+            <article class="plan-card reveal">
+                <h3>EXPLORER</h3>
+                <p class="plan-sub">SHUTTLE CLASS</p>
+                <div class="plan-price"><span class="cur">$</span>85K<span class="per">/ seat</span></div>
+                <ul class="plan-features">
+                    <li class="has">Shared cabin</li>
+                    <li class="has">Standard astro meals</li>
+                    <li class="has">Basic space suit</li>
+                    <li class="has">Group zero-G training</li>
+                    <li class="has">Standard medical support</li>
+                    <li class="has">Basic insurance</li>
+                    <li class="no">Priority boarding</li>
+                    <li class="no">Lounge access</li>
+                </ul>
+                <button class="btn btn-ghost btn-block choose-plan" data-class="Economy">Choose Explorer</button>
+            </article>
+
+            <article class="plan-card reveal">
+                <h3>PIONEER</h3>
+                <p class="plan-sub">BUSINESS CLASS</p>
+                <div class="plan-price"><span class="cur">$</span>250K<span class="per">/ seat</span></div>
+                <ul class="plan-features">
+                    <li class="has">Private cabin</li>
+                    <li class="has">Gourmet astro meals</li>
+                    <li class="has">Custom-fit space suit</li>
+                    <li class="has">Personal zero-G training</li>
+                    <li class="has">Full medical support</li>
+                    <li class="has">Premium insurance</li>
+                    <li class="has">Priority boarding</li>
+                    <li class="no">Lounge access</li>
+                </ul>
+                <button class="btn btn-ghost btn-block choose-plan" data-class="Business">Choose Pioneer</button>
+            </article>
+
+            <article class="plan-card reveal recommended">
+                <span class="plan-badge">RECOMMENDED</span>
+                <h3>COMMANDER</h3>
+                <p class="plan-sub">FIRST CLASS</p>
+                <div class="plan-price"><span class="cur">$</span>650K<span class="per">/ seat</span></div>
+                <ul class="plan-features">
+                    <li class="has">Luxury suite</li>
+                    <li class="has">Chef-prepared dining</li>
+                    <li class="has">Smart BIO SUIT 2.0</li>
+                    <li class="has">1:1 zero-G training</li>
+                    <li class="has">24/7 medical support</li>
+                    <li class="has">Full insurance</li>
+                    <li class="has">Priority boarding + fast track</li>
+                    <li class="has">VIP lounge access</li>
+                </ul>
+                <button class="btn btn-primary btn-block choose-plan" data-class="First">Choose Commander</button>
+            </article>
+
+            <article class="plan-card reveal">
+                <h3>GALACTIC VIP</h3>
+                <p class="plan-sub">PRIVATE FLAGSHIP</p>
+                <div class="plan-price"><span class="cur">$</span>1.9M<span class="per">/ seat</span></div>
+                <ul class="plan-features">
+                    <li class="has">Presidential suite</li>
+                    <li class="has">Michelin-level dining</li>
+                    <li class="has">Bespoke space suit</li>
+                    <li class="has">Unlimited training</li>
+                    <li class="has">Dedicated medical team</li>
+                    <li class="has">All-inclusive insurance</li>
+                    <li class="has">Front-of-line boarding</li>
+                    <li class="has">Private lounge</li>
+                </ul>
+                <button class="btn btn-ghost btn-block choose-plan" data-class="Luxury">Choose Galactic VIP</button>
+            </article>
+        </div>
+    </section>
+
+    <!-- ======= SPACECRAFT FLEET ======= -->
+    <section class="section" id="fleet">
+        <h4 class="section-label">THE VESSELS</h4>
+        <h2 class="section-title">SPACECRAFT FLEET</h2>
+
+        <div class="fleet-grid">
+            <article class="ship-card reveal">
+                <div class="ship-media">
+                    <img src="cover.jpg" alt="Horizon One spacecraft" loading="lazy" decoding="async">
+                    <span class="ship-cruise">FLAGSHIP</span>
+                </div>
+                <div class="ship-body">
+                    <h3>HORIZON ONE</h3>
+                    <div class="ship-rating" aria-label="Luxury rating 5 out of 5">★★★★★</div>
+                    <p class="ship-desc">Flagship explorer with a panoramic observation deck.</p>
+                    <ul class="ship-specs">
+                        <li><span>Capacity</span><strong>12 passengers</strong></li>
+                        <li><span>Max speed</span><strong>0.8c</strong></li>
+                        <li><span>Destinations</span><strong>Moon · Mars · ISS</strong></li>
+                        <li><span>Crew</span><strong>4</strong></li>
+                        <li><span>Length</span><strong>32 m</strong></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="ship-card reveal">
+                <div class="ship-media">
+                    <img src="A.png" alt="Odyssey II spacecraft" loading="lazy" decoding="async">
+                    <span class="ship-cruise">DEEP SPACE</span>
+                </div>
+                <div class="ship-body">
+                    <h3>ODYSSEY II</h3>
+                    <div class="ship-rating" aria-label="Luxury rating 4 out of 5">★★★★<span class="off">☆</span></div>
+                    <p class="ship-desc">Workhorse of the fleet, built for long-haul interplanetary cruises.</p>
+                    <ul class="ship-specs">
+                        <li><span>Capacity</span><strong>24 passengers</strong></li>
+                        <li><span>Max speed</span><strong>0.6c</strong></li>
+                        <li><span>Destinations</span><strong>Moon · Mars · Europa</strong></li>
+                        <li><span>Crew</span><strong>6</strong></li>
+                        <li><span>Length</span><strong>48 m</strong></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="ship-card reveal">
+                <div class="ship-media">
+                    <img src="C.jpg" alt="Endeavour spacecraft" loading="lazy" decoding="async">
+                    <span class="ship-cruise">RAPID</span>
+                </div>
+                <div class="ship-body">
+                    <h3>ENDEAVOUR</h3>
+                    <div class="ship-rating" aria-label="Luxury rating 5 out of 5">★★★★★</div>
+                    <p class="ship-desc">Fastest ship in the fleet — quick transits to the outer worlds.</p>
+                    <ul class="ship-specs">
+                        <li><span>Capacity</span><strong>8 passengers</strong></li>
+                        <li><span>Max speed</span><strong>1.2c</strong></li>
+                        <li><span>Destinations</span><strong>Saturn · Neptune · Asteroids</strong></li>
+                        <li><span>Crew</span><strong>3</strong></li>
+                        <li><span>Length</span><strong>26 m</strong></li>
+                    </ul>
+                </div>
+            </article>
+
+            <article class="ship-card reveal">
+                <div class="ship-media">
+                    <img src="B.JPG" alt="Starlight Cruiser spacecraft" loading="lazy" decoding="async">
+                    <span class="ship-cruise">CRUISE</span>
+                </div>
+                <div class="ship-body">
+                    <h3>STARLIGHT CRUISER</h3>
+                    <div class="ship-rating" aria-label="Luxury rating 4 out of 5">★★★★<span class="off">☆</span></div>
+                    <p class="ship-desc">A floating resort for those who take the scenic route home.</p>
+                    <ul class="ship-specs">
+                        <li><span>Capacity</span><strong>40 passengers</strong></li>
+                        <li><span>Max speed</span><strong>0.4c</strong></li>
+                        <li><span>Destinations</span><strong>LEO Resort · Moon · Mars</strong></li>
+                        <li><span>Crew</span><strong>8</strong></li>
+                        <li><span>Length</span><strong>72 m</strong></li>
+                    </ul>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ======= WHY TRAVEL WITH SPACE-D ======= -->
+    <section class="section" id="why">
+        <h4 class="section-label">THE DIFFERENCE</h4>
+        <h2 class="section-title">WHY TRAVEL WITH SPACE-D</h2>
+
+        <div class="why-grid">
+            <article class="why-card reveal">
+                <span class="why-icon">&#128640;</span>
+                <h3>MISSION-PERFECT TRAINING</h3>
+                <p>Six months of simulation training at our G-Vertigo campus — no astronaut boards without perfecting every checklist.</p>
+            </article>
+            <article class="why-card reveal">
+                <span class="why-icon">&#128373;</span>
+                <h3>CERTIFIED ASTRONAUT CREW</h3>
+                <p>Every vessel is commanded by veteran astronauts with 1,000+ hours in space. Your safety is in the most qualified hands.</p>
+            </article>
+            <article class="why-card reveal">
+                <span class="why-icon">&#129302;</span>
+                <h3>ADVANCED LIFE SUPPORT</h3>
+                <p>Triple-redundant oxygen, radiation shielding and autonomous medical pods — engineered to survive the impossible.</p>
+            </article>
+            <article class="why-card reveal">
+                <span class="why-icon">&#8635;</span>
+                <h3>FLEXIBLE REBOOKING</h3>
+                <p>Weather window shifts? Move your launch date up to 48 hours before liftoff with no cancellation fees.</p>
+            </article>
+        </div>
+    </section>
+
+    <!-- ======= MISSION TIMELINE ======= -->
+    <section class="section" id="timeline">
+        <h4 class="section-label">THE ROAD TO THE STARS</h4>
+        <h2 class="section-title">MISSION TIMELINE</h2>
+
+        <div class="timeline">
+            <div class="tl-item reveal">
+                <span class="tl-dot"></span>
+                <div class="tl-card">
+                    <span class="tl-tag">MONTH 0–1</span>
+                    <h3>SCREENING & MEDICAL</h3>
+                    <p>Full medical evaluation, fitness baseline and psychological screening to certify your fit-to-fly status.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal">
+                <span class="tl-dot"></span>
+                <div class="tl-card">
+                    <span class="tl-tag">MONTH 2–4</span>
+                    <h3>PHYSICAL TRAINING</h3>
+                    <p>Centrifuge G-tolerance runs, hypoxia training and EVA suit drills at our G-Vertigo campus.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal">
+                <span class="tl-dot"></span>
+                <div class="tl-card">
+                    <span class="tl-tag">MONTH 5–6</span>
+                    <h3>MISSION SIMULATION</h3>
+                    <p>Full dress rehearsals in our vacuum simulators, including emergency scenarios and launch abort drills.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal">
+                <span class="tl-dot"></span>
+                <div class="tl-card">
+                    <span class="tl-tag">LAUNCH WEEK</span>
+                    <h3>FINAL CHECKLIST</h3>
+                    <p>On-pad fit checks, suit-up, crew briefing and the ceremonial walk to the launch tower.</p>
+                </div>
+            </div>
+            <div class="tl-item reveal">
+                <span class="tl-dot"></span>
+                <div class="tl-card">
+                    <span class="tl-tag">LIFTOFF</span>
+                    <h3>LAUNCH & DESTINATION</h3>
+                    <p>Thunder through the atmosphere and arrive at your world — the journey of a lifetime begins.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= FAQ ======= -->
+    <section class="section" id="faq">
+        <h4 class="section-label">QUESTIONS</h4>
+        <h2 class="section-title">FREQUENTLY ASKED QUESTIONS</h2>
+
+        <div class="faq-list">
+            <div class="faq-item reveal">
+                <button class="faq-q" aria-expanded="false">
+                    <span>Is space travel safe for beginners?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-a"><p>Yes. Every passenger completes a 6-month training program, and our vessels carry triple-redundant life support. Our safety record stands at a perfect 12,000 flights.</p></div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-q" aria-expanded="false">
+                    <span>How long is the training?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-a"><p>Training runs six months for Moon and LEO missions, and nine months for Mars and deep-space expeditions. It is intense but unforgettable.</p></div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-q" aria-expanded="false">
+                    <span>Can I bring a family member?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-a"><p>Absolutely. We offer family suites and group training discounts. Children aged 14+ can fly on LEO and Moon missions with a guardian.</p></div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-q" aria-expanded="false">
+                    <span>What if my launch is delayed?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-a"><p>Weather and orbital windows shift — that is part of spaceflight. You can rebook any mission within 48 hours of your slot free of charge.</p></div>
+            </div>
+            <div class="faq-item reveal">
+                <button class="faq-q" aria-expanded="false">
+                    <span>Is insurance included in the price?</span>
+                    <span class="faq-icon">+</span>
+                </button>
+                <div class="faq-a"><p>Basic mission insurance is included in every ticket. Pioneer and above plans add premium coverage for gear and rebooking.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ======= BOOKING EXPERIENCE ======= -->
+    <section class="section" id="booking">
+        <h4 class="section-label">RESERVE YOUR SEAT</h4>
+        <h2 class="section-title">BOOK YOUR MISSION</h2>
+
+        <div class="booking-wrap reveal">
+            <form class="booking-form" id="bookingForm" novalidate>
+                <div class="bf-field">
+                    <label for="bfMission">Destination & Mission</label>
+                    <select id="bfMission" name="mission">
+                        <option value="iss" data-price="45000">ISS Zero Gravity Experience — $45,000</option>
+                        <option value="moon" data-price="250000" selected>Moon Dune Buggy Expedition — $250,000</option>
+                        <option value="lunar" data-price="320000">Lunar Camping Weekend — $320,000</option>
+                        <option value="mars" data-price="1200000">Mars Canyon Explorer — $1,200,000</option>
+                        <option value="asteroid" data-price="2800000">Asteroid Mining Expedition — $2,800,000</option>
+                        <option value="europa" data-price="3500000">Europa Ice Cave Expedition — $3,500,000</option>
+                        <option value="saturn" data-price="4200000">Saturn Ring Cruise — $4,200,000</option>
+                        <option value="neptune" data-price="6000000">Neptune Ocean Flight — $6,000,000</option>
+                    </select>
+                </div>
+                <div class="bf-field">
+                    <label for="bfDate">Launch Date</label>
+                    <input type="date" id="bfDate" name="date" min="2026-08-01">
+                </div>
+                <div class="bf-field">
+                    <label for="bfPax">Passengers</label>
+                    <input type="number" id="bfPax" name="pax" min="1" max="9" value="1">
+                </div>
+                <div class="bf-field">
+                    <label for="bfClass">Cabin Class</label>
+                    <select id="bfClass" name="class">
+                        <option value="Economy" data-mult="1">Economy — Shuttle</option>
+                        <option value="Business" data-mult="2.5">Business — Private Cabin</option>
+                        <option value="First" data-mult="6" selected>First — Luxury Suite</option>
+                        <option value="Luxury" data-mult="18">Luxury — Presidential Suite</option>
+                    </select>
+                </div>
+                <div class="bf-field">
+                    <label for="bfName">Full Name</label>
+                    <input type="text" id="bfName" name="name" placeholder="e.g. S. Priya" required>
+                </div>
+                <div class="bf-field">
+                    <label for="bfEmail">Email</label>
+                    <input type="email" id="bfEmail" name="email" placeholder="you@example.com" required>
+                </div>
+                <button class="btn btn-primary btn-block" type="submit">Confirm Booking</button>
+            </form>
+
+            <aside class="booking-summary" id="bookingSummary">
+                <h3>YOUR SUMMARY</h3>
+                <div class="bs-row"><span>Mission</span><b id="bsMission">MOON DUNE BUGGY</b></div>
+                <div class="bs-row"><span>Launch</span><b id="bsDate">—</b></div>
+                <div class="bs-row"><span>Passengers</span><b id="bsPax">1</b></div>
+                <div class="bs-row"><span>Cabin class</span><b id="bsClass">FIRST</b></div>
+                <div class="bs-row total"><span>Total</span><b id="bsTotal">$250,000</b></div>
+                <p class="bs-note">Includes basic insurance, training and crew support. Taxes calculated at check-in.</p>
+            </aside>
+        </div>
+    </section>
+
+    <!-- ======= PLAN YOUR TRIP ======= -->
+    <section class="section jkl" id="trips">
+        <h4 class="section-label">GETTING STARTED</h4>
+        <h2 class="section-title">PLAN YOUR TRIP</h2>
+
+        <div class="steps">
+            <div class="step reveal">
+                <span class="step-num">01</span>
+                <h3>CHOOSE YOUR WORLD</h3>
+                <p>Pick your destination — from a weekend on the Moon to a grand tour of the outer planets.</p>
+            </div>
+            <div class="step reveal">
+                <span class="step-num">02</span>
+                <h3>BOOK YOUR MISSION</h3>
+                <p>Select your launch pad, crew and departure date. Our crew handles every detail.</p>
+            </div>
+            <div class="step reveal">
+                <span class="step-num">03</span>
+                <h3>LIFTOFF</h3>
+                <p>Board your vessel and enjoy the ride of a lifetime. We will see you among the stars.</p>
+            </div>
+        </div>
+
+        <div class="trips-cta reveal">
+            <h3>READY TO LEAVE EARTH?</h3>
+            <a href="form.html" class="btn btn-primary btn-lg">Reserve Your Seat</a>
+        </div>
+    </section>
+
+    <!-- ======= FINAL CTA ======= -->
+    <section class="section cta-final" id="cta">
+        <h2 class="section-title reveal">YOUR NEXT ADVENTURE ISN'T ON EARTH.</h2>
+        <p class="reveal">Seats for 2027 missions are filling fast. Lock in your launch window today.</p>
+        <a href="#booking" class="btn btn-primary btn-lg reveal">Reserve Your Seat</a>
+    </section>
+
+    <!-- ======= FOOTER ======= -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <a href="#home" class="brand">
+                <span class="brand-mark"></span>
+                <span class="brand-name">S&nbspP&nbspA&nbspC&nbspE&nbsp-D</span>
+            </a>
+            <nav class="footer-links" aria-label="Footer">
+                <a href="#missions">MISSIONS</a>
+                <a href="#destinations">DESTINATION</a>
+                <a href="#booking">BOOKINGS</a>
+            </nav>
+            <p class="footer-copy">© 2026 SPACE-D. The safest way to explore the galaxy.</p>
+        </div>
+    </footer>
+
+    <!-- ======= PLANET MISSION MODAL ======= -->
+    <div class="modal" id="planetModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-card" role="document">
+            <button class="modal-close" data-close aria-label="Close modal">&times;</button>
+            <div class="modal-media">
+                <img src="buggy.jpg" alt="" id="modalImg">
+                <img src="moon.PNG" alt="" class="modal-planet" id="modalPlanet">
+            </div>
+            <div class="modal-body">
+                <h5 class="modal-kicker" id="modalKicker"></h5>
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <p class="modal-desc" id="modalDesc"></p>
+                <div class="modal-stats" id="modalStats"></div>
+                <div class="modal-facts" id="modalFacts"></div>
+                <a href="form.html" class="btn btn-primary modal-book">Book Mission</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ======= BOARDING PASS MODAL ======= -->
+    <div class="modal" id="passModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="passTitle">
+        <div class="modal-backdrop" data-close-pass></div>
+        <div class="modal-card pass-card" role="document">
+            <button class="modal-close" data-close-pass aria-label="Close boarding pass">&times;</button>
+            <div class="pass-header">
+                <span class="brand-name">S&nbspP&nbspA&nbspC&nbspE&nbsp-D</span>
+                <span class="pass-route" id="passRoute">LEO → LUN</span>
+            </div>
+            <div class="pass-strip">
+                <div class="pass-f"><span>FLIGHT</span><b id="passFlight">SD-231</b></div>
+                <div class="pass-f"><span>GATE</span><b>ORBIT-3</b></div>
+                <div class="pass-f"><span>SEAT</span><b id="passSeat">3A</b></div>
+            </div>
+            <div class="pass-mission" id="passMission">MOON DUNE BUGGY</div>
+            <div class="pass-name-row">
+                <span>PASSENGER</span>
+                <b id="passName">S. PRIYA</b>
+            </div>
+            <div class="pass-code" id="passCode">SD-230801-3A</div>
+            <button class="btn btn-primary btn-block" id="passPrint">Download Boarding Pass</button>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+    <script src="sections.js"></script>
+</body>
+</html>
